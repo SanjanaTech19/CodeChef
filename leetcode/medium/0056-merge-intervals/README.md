@@ -48,20 +48,24 @@ Explanation: Intervals [1,4] and [4,7] are considered overlapping.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms  
-**Memory:** 19.1 MB  
-**Submitted:** 2026-12-13T15:05:18.481Z  
+**Runtime:** 8 ms (beats 50.74%)  
+**Memory:** 22.5 MB (beats 79.12%)  
+**Submitted:** 2026-12-13T15:08:44.472Z  
 
 ```py
 class Solution:
     def merge(self, intervals: list[list[int]]) -> list[list[int]]:
+        if not intervals:
+            return []
+        
         intervals.sort()
         merged = [intervals[0]]
 
         for current in intervals[1:]:
             last = merged[-1]
             if current[0] <= last[-1]:
-                last[1] = current[-1]
+                if current[-1] > last[-1]:
+                    last[1] = current[-1]
             else:
                 merged.append(current)
         return merged
