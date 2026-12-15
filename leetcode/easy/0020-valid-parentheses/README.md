@@ -56,30 +56,28 @@ Python3
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms  
-**Memory:** 19.2 MB  
-**Submitted:** 2026-12-15T08:52:18.025Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 19.3 MB (beats 27.45%)  
+**Submitted:** 2026-12-15T08:56:14.114Z  
 
 ```py
 class Solution:
     def isValid(self, s: str) -> bool:
         
-        if len(s)%2!=0:
+        if len(s) % 2 != 0:
             return False
-        else:
-            
-            mapping = {")": "(", "}": "{", "]": "["}
-            stack = []
 
-            for i in s:
-                if i in mapping:
-                    top = stack.pop()
-                    if mapping[i] != top:
-                        return False
-                        break
-                else:
-                    stack.append(i)
-            return (len(stack)==0)
+        mapping = {")": "(", "}": "{", "]": "["}
+        stack = []
+
+        for i in s:
+            if i in mapping:
+                if not stack or mapping[i] != stack.pop():
+                    return False
+            else:
+                stack.append(i)
+
+        return len(stack) == 0
 
 
 
