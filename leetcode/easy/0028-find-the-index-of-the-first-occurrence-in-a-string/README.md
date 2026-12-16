@@ -33,15 +33,15 @@ Explanation: "leeto" did not occur in "leetcode", so we return -1.
 
  **Constraints:** 
 
-- 1 <= haystack.length, needle.length <= 104
-- haystack and needle consist of only lowercase English characters.
+- `1 <= haystack.length, needle.length <= 104`
+- `haystack` and `needle` consist of only lowercase English characters.
 
 ## Solution
 
 **Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 19.1 MB (beats 58.12%)  
-**Submitted:** 2026-12-10T14:18:53.005Z  
+**Memory:** 19 MB (beats 80.80%)  
+**Submitted:** 2026-12-16T02:55:30.586Z  
 
 ```py
 class Solution:
