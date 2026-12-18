@@ -10,7 +10,7 @@ class Solution:
         def fun(r,c):
             if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c]=="0":
                 return
-            grid[r][c] == "0"
+            grid[r][c] = "0"
 
             fun(r-1,c)
             fun(r+1,c)
