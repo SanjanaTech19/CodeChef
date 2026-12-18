@@ -50,9 +50,9 @@ Output: 3
 ## Solution
 
 **Language:** Python  
-**Runtime:** 42 ms  
-**Memory:** 19.3 MB  
-**Submitted:** 2026-12-18T06:04:06.472Z  
+**Runtime:** 239 ms (beats 77.29%)  
+**Memory:** 21.2 MB (beats 96.80%)  
+**Submitted:** 2026-12-18T06:04:10.878Z  
 
 ```py
 class Solution:
@@ -67,7 +67,7 @@ class Solution:
         def fun(r,c):
             if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c]=="0":
                 return
-            grid[r][c] == "0"
+            grid[r][c] = "0"
 
             fun(r-1,c)
             fun(r+1,c)
